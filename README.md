@@ -92,7 +92,7 @@ ProyectoBiblioteca/
 ##Configuración Inicial
 # Clonar repositorio
 git clone https://github.com/saoricoder/ProyectoBiblioteca.git
-cd ProyectoSecretoXX
+cd ProyectoBiblioteca
 
 # Iniciar contenedores
 docker-compose up --build
@@ -114,7 +114,99 @@ dotnet run
 Accede a la documentación interactiva en:
 http://localhost:5286/swagger
 
-## 🛡️ Autenticación
+## � Rutas
+
+### Frontend
+- `/`
+- `/login`
+- `/registro`
+- `/home`
+- `/admin`
+- `/nomina`
+- `/seleccion`
+- `/solicitud`
+- `/entrevista`
+- `/evaluacion`
+- `/ranking`
+- `/cruzada`
+- `/contabilidad`
+- `/tipocuenta`
+- `/cuenta`
+- `/comprobante`
+- `/balance`
+- `/resultado`
+- `/biblioteca`
+- `/biblioteca/autor`
+- `/biblioteca/libro`
+- `/biblioteca/prestamo`
+- `/biblioteca/reporte-libros-por-dia`
+- `/biblioteca/reporte-cruzado`
+
+### Backend API
+Base URL: `http://localhost:7015/api/`
+
+#### Auth
+- `POST /api/Auth_controllers/login`
+- `POST /api/Auth_controllers/registro`
+- `POST /api/Auth_controllers/refreshToken`
+- `POST /api/Auth_controllers/logout`
+- `GET /api/Auth_controllers/verificarSesion`
+
+#### Biblioteca
+- `GET /api/libros`
+- `GET /api/libros/{isbn}`
+- `GET /api/libros/buscar?isbn=&autorCodigo=&titulo=`
+- `POST /api/libros`
+- `PUT /api/libros/{isbn}`
+- `DELETE /api/libros/{isbn}`
+- `GET /api/autores`
+- `GET /api/autores/{codigo}`
+- `GET /api/autores/buscar?codigo=&nombre=`
+- `POST /api/autores`
+- `PUT /api/autores/{codigo}`
+- `DELETE /api/autores/{codigo}`
+- `GET /api/prestamos`
+- `GET /api/prestamos/{numero}`
+- `POST /api/prestamos`
+- `PUT /api/prestamos/{numero}`
+- `DELETE /api/prestamos/{numero}`
+- `GET /api/detalleprestamos/buscar?id=`
+- `GET /api/detalleprestamos/{id}`
+- `POST /api/detalleprestamos`
+- `PUT /api/detalleprestamos/{id}`
+- `DELETE /api/detalleprestamos/{id}`
+
+#### Contabilidad
+- `GET /api/comprobante`
+- `GET /api/comprobante/{id}`
+- `GET /api/comprobante/buscar?numero=&fecha=`
+- `POST /api/comprobante`
+- `PUT /api/comprobante/{id}`
+- `DELETE /api/comprobante/{id}`
+- `GET /api/detalle_comprobante`
+- `GET /api/detalle_comprobante/obtener/{id}`
+- `GET /api/detalle_comprobante/{id}`
+- `GET /api/detalle_comprobante/buscar?debe=&cuenta=&haber=`
+- `POST /api/detalle_comprobante`
+- `PUT /api/detalle_comprobante/{id}`
+- `DELETE /api/detalle_comprobante/{id}`
+- `DELETE /api/detalle_comprobante/eliminar/{id}`
+- `GET /api/cuenta`
+- `GET /api/cuenta/{id}`
+- `GET /api/cuenta/buscar?id=&nombre=&tipo=`
+- `POST /api/cuenta`
+- `PUT /api/cuenta/{id}`
+- `DELETE /api/cuenta/{id}`
+- `GET /api/tipodecuenta`
+- `GET /api/tipodecuenta/{id}`
+- `GET /api/tipodecuenta/buscar?codigo=&nombre=`
+- `POST /api/tipodecuenta`
+- `PUT /api/tipodecuenta/{id}`
+- `DELETE /api/tipodecuenta/{id}`
+- `GET /api/balance`
+- `GET /api/resultados`
+
+## �🛡️ Autenticación
 El sistema utiliza JWT para la autenticación segura. Los endpoints protegidos requieren un token válido en el header Authorization.
 
 ## 🐛 Reporte de Issues
