@@ -43,7 +43,7 @@
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-    "ajv": "^8.17.1"
+    "ajv": "^8.21.0"
   },
   "overrides": {
     "websocket-driver": "0.8.3"
